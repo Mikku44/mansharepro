@@ -2,7 +2,7 @@ import type { Route } from "./+types/blog";
 import { Link } from "react-router";
 import { getAllPosts } from "../blog/lib";
 import type { BlogPostMeta } from "../blog/types";
-import { Rss } from "lucide-react";
+import { Rss, Send } from "lucide-react";
 import BlogCard from "~/components/BlogCard";
 
 export async function loader() {
@@ -56,22 +56,46 @@ export default function Blog({ loaderData }: Route.ComponentProps) {
       </div>
 
       {/* Modern Newsletter Section */}
-      <section className="bg-slate-900 py-24 px-6 mt-10 overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-[#FF8A00]/10 skew-x-[-20deg] translate-x-1/2" />
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-3xl md:text-4xl font-black text-white mb-6 font-title">ไม่พลาดทุกโปรเด็ดที่เราคัดมา</h2>
-          <p className="text-slate-400 text-lg mb-10 max-w-xl mx-auto font-desc leading-loose">
-            รับการแจ้งเตือนบทความใหม่และดีลลับพิเศษก่อนใคร ส่งตรงถึงอีเมลของคุณทุกสัปดาห์
-          </p>
-          <div className="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
-            <input 
-              type="email" 
-              placeholder="Your email address" 
-              className="flex-1 bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-[#FF8A00] transition-all font-desc"
-            />
-            <button className="bg-[#FF8A00] text-white font-bold px-8 py-4 rounded-full hover:bg-orange-600 transition-all shadow-xl shadow-orange-500/20 active:scale-95 font-title uppercase tracking-widest text-sm">
-              Subscribe
-            </button>
+      <section className="py-20 px-6 relative">
+        <div className="max-w-5xl mx-auto">
+          <div className="relative bg-slate-900 rounded-[48px] p-10 md:p-20 overflow-hidden shadow-[0_40px_100px_-15px_rgba(15,23,42,0.3)]">
+
+            {/* Decorative Background Elements */}
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-orange-500/20 rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3" />
+            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[80px] -translate-x-1/3 translate-y-1/3" />
+
+            <div className="relative z-10 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+              <div className="text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-6">
+                  <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-orange-100">Newsletter</span>
+                </div>
+                <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight leading-tight">
+                  ไม่พลาดทุกโปรเด็ด <br />
+                  <span className="text-orange-500">ที่เราคัดมาเพื่อคุณ</span>
+                </h2>
+                <p className="text-slate-400 text-lg font-medium leading-relaxed max-w-md mx-auto lg:mx-0">
+                  รับการแจ้งเตือนดีลลับและบทความใหม่ ส่งตรงถึงอีเมลของคุณทุกสัปดาห์
+                </p>
+              </div>
+
+              <div className="relative group">
+                {/* Input Container */}
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-2 rounded-[32px] flex flex-col sm:flex-row gap-2 transition-all duration-500 hover:border-white/20 hover:bg-white/10">
+                  <input
+                    type="email"
+                    placeholder="ใส่อีเมลของคุณที่นี่..."
+                    className="flex-1 bg-transparent px-6 py-4 text-white placeholder:text-slate-500 focus:outline-none font-bold text-sm"
+                  />
+                  <button className="bg-orange-500 text-white px-8 py-4 rounded-[24px] font-black text-sm uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-white hover:text-orange-500 transition-all active:scale-95 shadow-lg shadow-orange-500/20">
+                    Subscribe <Send size={16} />
+                  </button>
+                </div>
+                <p className="mt-4 text-[11px] text-slate-500 text-center font-bold uppercase tracking-wider">
+                  * No spam, only high-quality deals.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
