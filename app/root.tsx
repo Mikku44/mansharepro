@@ -5,13 +5,17 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useNavigation,
 } from "react-router";
+import { Toaster, toast } from "sonner";
+import { useEffect } from "react";
 
 import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: "favicon",type: "image/png", href: "/favicon.png" },
   {
     rel: "preconnect",
     href: "https://fonts.gstatic.com",
@@ -32,6 +36,16 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    if (navigation.state === "loading") {
+      toast.loading("กำลังโหลดข้อมูล...", { id: "page-loading" });
+    } else {
+      toast.dismiss("page-loading");
+    }
+  }, [navigation.state]);
+
   return (
     <html lang="en">
       <head>
@@ -41,6 +55,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
+        <Toaster position="top-center" expand={false} richColors />
         {children}
         <ScrollRestoration />
         <Scripts />

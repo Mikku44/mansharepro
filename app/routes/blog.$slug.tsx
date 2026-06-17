@@ -2,7 +2,12 @@ import type { Route } from "./+types/blog.$slug";
 import { Link } from "react-router";
 import { getPostBySlug, getAllPosts } from "../blog/lib";
 import type { BlogPostMeta } from "../blog/types";
-import { ArrowLeft, Calendar, User, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, User, Tag, Share2, Link2, Facebook, Twitter, Linkedin, Check } from "lucide-react";
+import { remark } from "remark";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
+import { useState, useCallback } from "react";
+import ShareSidebar from "~/components/ShareSidebar";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const slug = params.slug;
@@ -11,12 +16,19 @@ export async function loader({ params }: Route.LoaderArgs) {
   const post = await getPostBySlug(slug);
   if (!post) throw new Response("Post not found", { status: 404 });
 
+  // Process markdown dynamically
+  const result = await remark()
+    .use(remarkRehype)
+    .use(rehypeStringify)
+    .process(post.content);
+  const html = String(result);
+
   const allPosts = await getAllPosts();
   const relatedPosts = allPosts
     .filter((p: BlogPostMeta) => p.slug !== slug)
     .slice(0, 3);
 
-  return { post, relatedPosts };
+  return { post, html, relatedPosts };
 }
 
 export function meta({ data }: Route.MetaArgs) {
@@ -28,7 +40,16 @@ export function meta({ data }: Route.MetaArgs) {
 }
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
-  const { post, relatedPosts } = loaderData;
+  const { post, html, relatedPosts } = loaderData;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = useCallback(() => {
+    if (typeof window !== "undefined") {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-orange-100">
@@ -74,10 +95,12 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
           </p>
 
           <div className="flex items-center gap-4 pt-4 font-desc">
-            <div className="w-12 h-12 rounded-full bg-slate-100 border border-slate-200" />
+            <div className="w-12 h-12 rounded-full bg-slate-100 border border-slate-200" >
+              <img src="/team2.jpg" alt="รูปพี่แมน" className="w-full h-full object-cover rounded-full"/>
+            </div>
             <div>
-              <p className="text-sm font-bold text-slate-900">Admin Team</p>
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Product Expert</p>
+              <p className="text-sm font-bold text-slate-900">ผู้ดูแลแมนแชร์โปร</p>
+              <p className="text-xs text-slate-400 uppercase tracking-wider mt-1">ผู้เขียนบทความ</p>
             </div>
           </div>
         </header>
@@ -102,7 +125,7 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
                 prose-blockquote:border-l-0 prose-blockquote:bg-slate-50 prose-blockquote:p-10 prose-blockquote:rounded-[24px] prose-blockquote:italic prose-blockquote:text-slate-700
                 prose-code:text-orange-600 prose-code:bg-orange-50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-lg prose-code:before:content-none prose-code:after:content-none
                 prose-pre:bg-slate-900 prose-pre:rounded-[24px] prose-pre:p-8"
-              dangerouslySetInnerHTML={{ __html: post.html || "" }}
+              dangerouslySetInnerHTML={{ __html: html }}
             />
 
             {/* Tags Bottom */}
@@ -118,16 +141,7 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
           </article>
 
           {/* Sidebar - Optional Sticky */}
-          <aside className="hidden lg:block sticky top-32 h-fit font-title">
-            <div className="bg-[#F9FAFB] rounded-[24px] p-8 border border-slate-100">
-              <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-6">Share Story</h3>
-              <div className="flex flex-col gap-4">
-                <button className="w-full py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold hover:border-orange-500 transition-colors">Facebook</button>
-                <button className="w-full py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold hover:border-orange-500 transition-colors">Twitter</button>
-                <button className="w-full py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold hover:border-orange-500 transition-colors">Copy Link</button>
-              </div>
-            </div>
-          </aside>
+         <ShareSidebar />
         </div>
 
         {/* Related Posts Section */}

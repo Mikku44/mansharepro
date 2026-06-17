@@ -16,8 +16,12 @@ export default function Mainlayout() {
       
       {/* Brand Profile Section */}
       <div className="md:col-span-5">
-        <div className="flex items-center gap-2 mb-8">
-          
+        <div className="flex items-center gap-3 mb-8 hover:opacity-80 transition-opacity cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          <img 
+            src="/favicon.png" 
+            alt="Mansharepro Logo" 
+            className="w-10 h-10 object-contain shadow-sm"
+          />
           <span className="text-2xl font-black tracking-tighter text-slate-900">
             แมนแชร์<span className="text-orange-500">โปร</span>
           </span>

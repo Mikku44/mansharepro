@@ -54,7 +54,12 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <NavLink to="/" className="flex-shrink-0 group relative z-50">
+          <NavLink to="/" className="flex-shrink-0 group relative z-50 flex items-center gap-3">
+            <img 
+              src="/favicon.png" 
+              alt="Mansharepro Logo" 
+              className="w-10 h-10 object-contain group-hover:rotate-12 transition-all duration-300"
+            />
             <span className={`text-2xl font-black tracking-tighter transition-colors ${textColor}`}>
               แมนแชร์<span className="text-orange-500">โปร</span>
             </span>

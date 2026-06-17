@@ -205,8 +205,27 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </Link>
           </div>
         </div>
-      </section>
+        </section>
 
-    </div>
-  );
-}
+        {/* --- BOTTOM BANNER: Full Card Image --- */}
+        <section className="pb-32 px-6">
+        <div className="max-w-7xl mx-auto h-[400px] md:h-[500px] rounded-[48px] overflow-hidden relative group shadow-2xl">
+          <img 
+            src="/re.png" 
+            alt="Promotion Banner" 
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col items-center justify-end text-center p-12 md:p-20">
+            <h2 className="text-3xl md:text-5xl font-black text-white mb-6 drop-shadow-lg">
+              ช้อปคุ้มกว่าใครที่ Mansharepro
+            </h2>
+            <p className="text-white/90 text-lg md:text-xl font-medium max-w-2xl drop-shadow-md">
+              เราคัดสรรดีลที่ดีที่สุดจากทุก Platform เพื่อให้คุณได้สินค้าคุณภาพในราคาที่ถูกที่สุด
+            </p>
+          </div>
+        </div>
+        </section>
+
+        </div>
+        );
+        }
